@@ -1,7 +1,7 @@
 {
-  "started_at": "2026-12-07T18:39:47.702596+00:00",
-  "finished_at": "2026-12-07T18:39:58.540150+00:00",
-  "duration_seconds": 10.84,
+  "started_at": "2026-12-15T00:48:02.158673+00:00",
+  "finished_at": "2026-12-15T00:48:10.557766+00:00",
+  "duration_seconds": 8.4,
   "seasons": [
     "current"
   ],
@@ -12,7 +12,7 @@
     "races": 23,
     "driver_standings": 25,
     "constructor_standings": 11,
-    "race_results": 88,
+    "race_results": 44,
     "analytics_points_trend": 3964,
     "analytics_rolling_position": 3863,
     "analytics_recent_form": 3964,
