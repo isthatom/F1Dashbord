@@ -1,12 +1,23 @@
-# F1 Data Pipeline to Power BI Dashboard
+# Formula 1 analytics · Python, SQLite and Streamlit
 
-This project pulls Formula 1 data from the free, open
-[f1api.dev](https://f1api.dev) API, transforms the nested JSON responses into
-tabular data, stores the result in SQLite, and exposes that database to Power BI.
+Which drivers consistently finish ahead of their starting position? How does the championship lead change after each race?
 
-The pipeline supports multi-season incremental loads, derived analytics tables,
-structured run summaries, automated GitHub Actions refreshes, linting/type
-checks, tests, and Docker-based execution.
+The pipeline loads race data from [f1api.dev](https://f1api.dev), normalises nested responses into SQLite and builds analytics tables. Explore five tabs in [Streamlit](app.py) or use the [Power BI model and DAX guide](docs/powerbi.md).
+
+## Example analysis · grid gains
+
+[Read the SQL query](sql/grid_gains.sql) to see how a season ranking works. Starting eighth and finishing fifth gives a gain of three places. The query reports both average gain and the share of races with a positive gain. A single large comeback can raise the average even when a driver rarely gains places.
+
+The ranking requires five eligible finishes and excludes zero grid slots. Drivers starting near the front have less room to improve, so this metric alone cannot establish driver ability.
+
+```bash
+python -m pip install -e ".[dev]"
+python main.py --season 2024
+sqlite3 -header -column data/f1.db < sql/grid_gains.sql
+streamlit run app.py
+```
+
+The query uses the SQLite CLI. You can also open the SQL file in a SQLite client. See setup below for configuration.
 
 ## Project Structure
 
@@ -252,3 +263,10 @@ repeatability or for moving the pipeline to another scheduler later.
 
 Connect Power BI to `data/f1.db` using a SQLite connector. Refresh Power BI
 after the pipeline runs locally, in Docker, or through GitHub Actions.
+
+
+---
+
+**Omkar Gunjal** · [LinkedIn](https://www.linkedin.com/in/gunjalomkar16/) · [GitHub](https://github.com/isthatom)
+
+Selected work · [F1 analytics](https://github.com/isthatom/F1Dashbord) · [Job tracker](https://github.com/isthatom/WerkstudentJobTracker) · [ArbeitHelp](https://github.com/isthatom/ArbeitHelp) · [DataCleaner](https://github.com/isthatom/DataCleaner)
